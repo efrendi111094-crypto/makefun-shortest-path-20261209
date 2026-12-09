@@ -37,6 +37,12 @@ def solve(data):
     m = nums[pos + 1]
     q = nums[pos + 2]
     pos += 3
+    if n < 0 or m < 0 or q < 0:
+        raise ValueError("negative graph size")
+    if len(nums) < 3 + 3 * m + 2 * q:
+        raise ValueError("truncated case: fewer numbers than declared")
+    if n == 0:
+        return ["-1"] * q
 
     # Adjacency: list per node of (neighbour, weight). Parallel edges
     # and self-loops are kept; Dijkstra handles both.
